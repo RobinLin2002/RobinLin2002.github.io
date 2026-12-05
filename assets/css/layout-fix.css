@@ -338,3 +338,16 @@ html[lang="zh-CN"] :is(.about-copy p, .hero__intro, .timeline__item p, .publicat
 }
 html[lang="zh-CN"] :is(.research-card h3, .experience-grid h3) { letter-spacing: .03em; }
 html[lang="zh-CN"] strong, html[lang="zh-CN"] b { font-weight: 700; }
+
+/* Publications: Selected / All switch. */
+.publication--extra { display: none !important; }
+.publications.show-all .publication--extra { display: grid !important; }
+.section-label--with-filter { display: flex !important; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.pub-filter { display: inline-flex; margin-bottom: .55rem; padding: 3px; border: 1px solid #d5dbe5; border-radius: 999px; background: #fff; }
+.pub-filter button { padding: .38rem .95rem; border: 0; border-radius: 999px; background: transparent; color: #6b7480; cursor: pointer; font: 700 .8rem/1 "Manrope", "DM Sans", var(--zh-sans, sans-serif); letter-spacing: .02em; transition: background .2s ease, color .2s ease; }
+.pub-filter button:hover { color: #171a1f; }
+.pub-filter button[aria-pressed="true"] { background: #171a1f; color: #fff; }
+html[data-theme="dark"] .pub-filter { border-color: #3d4654; background: #1b2027; }
+html[data-theme="dark"] .pub-filter button { color: #aab3bf; }
+html[data-theme="dark"] .pub-filter button:hover { color: #fff; }
+html[data-theme="dark"] .pub-filter button[aria-pressed="true"] { background: #f1f3f5; color: #14161a; }
