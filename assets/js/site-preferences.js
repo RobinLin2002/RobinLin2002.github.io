@@ -78,6 +78,11 @@
     if (!zh) { window.location.reload(); return; }
 
     var t = translations.zh;
+    setText(".hero h1", "林子越");
+    setText(".masthead__menu-home-item strong", "林子越");
+    var footerText = document.querySelector(".site-footer > p");
+    if (footerText && footerText.firstChild && footerText.firstChild.nodeType === 3) footerText.firstChild.nodeValue = footerText.firstChild.nodeValue.replace("Ziyue Lin", "林子越");
+    if (footerText && footerText.lastChild && footerText.lastChild.nodeType === 3) footerText.lastChild.nodeValue = " " + t.footer;
     setText(".hero__affiliation", t.affiliation);
     setText(".hero__highlight", t.highlight);
     setText(".hero__intro", t.intro);

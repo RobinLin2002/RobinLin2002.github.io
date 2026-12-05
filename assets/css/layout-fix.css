@@ -424,3 +424,18 @@ html[data-theme="dark"] .lightbox__close { background: rgba(255,255,255,.1); col
   .lightbox__float { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Chinese version: Source Han Serif (Noto Serif SC) for all reading text and
+   headings; small UI labels (nav, buttons, badges, dates) stay sans. */
+html[lang="zh-CN"] body,
+html[lang="zh-CN"] :is(.about-copy p, .hero__intro, .hero__affiliation, .hero__highlight, .hero__aside li, .hero__aside h2,
+  .timeline__item p, .publication__copy p, .publication__copy h3, .research-card h3, .research-card p,
+  .experience-grid h3, .experience-grid p, .personal-card h3, .personal-card p, .personal-page .personal-blog-entry h3,
+  .personal-page .personal-blog-entry p, .lightbox__title) { font-family: Georgia, var(--zh-serif) !important; }
+html[lang="zh-CN"] :is(.publication__copy h3, .research-card h3, .experience-grid h3, .hero__aside h2, .personal-card h3, .hero__highlight) { font-weight: 700; }
+html[lang="zh-CN"] :is(.about-copy p, .timeline__item p, .publication__copy > p:not(.authors), .research-card p, .experience-grid p, .hero__intro) { font-weight: 400; color: inherit; }
+html[lang="zh-CN"] :is(.greedy-nav a, .site-control, .masthead__menu-home-item small, .venue-badge, .pub-filter button,
+  .publication__links a, .timeline__item time, .research-card > span, .experience-grid time, .hero__links a) { font-family: "DM Sans", var(--zh-sans) !important; }
+html[lang="zh-CN"] .hero h1 { font-family: var(--zh-serif) !important; font-weight: 900; letter-spacing: .08em; }
+html[lang="zh-CN"] .masthead__menu-home-item strong { font-family: var(--zh-serif) !important; font-weight: 700; letter-spacing: .12em; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } .cursor-light, .cursor-dot, .cursor-trail { display: none !important; } }
