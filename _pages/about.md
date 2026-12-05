@@ -22,7 +22,7 @@ redirect_from:
     <h2>Research Interests</h2>
     <ul><li>Multimodal LLMs</li><li>Generative AI</li><li>Diffusion Models</li><li>Computer Vision</li><li>Efficient Learning</li></ul>
     <nav class="hero__links" aria-label="Academic and social profiles">
-      <a href="mailto:ziyue_lin@connect.hku.hk" target="_self"><span>✉</span>Email</a>
+      <a href="mailto:robin.lin@connect.polyu.hk" target="_self"><span>✉</span>Email</a>
       <a href="https://scholar.google.com/citations?user=SfW5o5IAAAAJ&amp;hl=en"><span>G</span>Google Scholar</a>
       <a href="https://github.com/RobinLin2002"><span>GH</span>GitHub</a>
       <a href="https://orcid.org/0009-0001-4237-2764"><span>iD</span>ORCID</a>
