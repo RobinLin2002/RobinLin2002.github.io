@@ -369,7 +369,8 @@ html[data-theme="dark"] .pub-filter button[aria-pressed="true"] { background: #f
 html[data-theme="dark"] .cursor-light { background: radial-gradient(circle, rgba(140,170,255,.16) 0%, rgba(140,170,255,.05) 40%, rgba(0,0,0,0) 70%); mix-blend-mode: screen; }
 html[data-theme="dark"] .cursor-dot::after { background: rgba(190,210,255,.8); box-shadow: 0 0 16px 5px rgba(140,170,255,.4); }
 html[data-theme="dark"] .cursor-dot.is-hovering::after { background: rgba(160,185,255,.12); box-shadow: 0 0 0 1px rgba(160,185,255,.45); }
-#main, .masthead { position: relative; z-index: 1; }
+#main { position: relative; z-index: 1; }
+.masthead { position: sticky !important; top: 0; z-index: 40 !important; }
 
 /* Spotlight that follows the pointer inside cards. */
 .research-card, .experience-grid article, .personal-card, .timeline__item { position: relative; }
