@@ -51,10 +51,13 @@
         var life = 1 - (now - b.t) / TRAIL_MS;           // 1 = fresh, 0 = gone
         var k = i / pts.length;                            // 0 tail .. 1 head
         var w = 1 + 7 * life * k;
-        var alpha = Math.max(0, life * k) * (dark ? 0.75 : 0.42);
-        var hue = 225 - 225 * (1 - k) * 0.18;             // blue head, hint of violet in the tail
-        ctx.strokeStyle = "hsla(" + hue + ", 85%, " + (dark ? 72 : 55) + "%, " + alpha + ")";
-        ctx.shadowColor = "hsla(" + hue + ", 90%, 65%, " + alpha + ")";
+        var alpha = Math.max(0, life * k) * (dark ? 0.75 : 0.6);
+        // light: Anthropic clay (#D97757) fading toward a warmer tail; dark: blue
+        var hue = dark ? 225 - 40 * (1 - k) : 15 + 14 * (1 - k);
+        var sat = dark ? 85 : 62;
+        var lig = dark ? 72 : 59;
+        ctx.strokeStyle = "hsla(" + hue + ", " + sat + "%, " + lig + "%, " + alpha + ")";
+        ctx.shadowColor = "hsla(" + hue + ", " + (sat + 8) + "%, " + (lig + 6) + "%, " + alpha + ")";
         ctx.shadowBlur = 12 * life;
         ctx.lineWidth = w;
         ctx.beginPath();

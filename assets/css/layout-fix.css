@@ -358,12 +358,12 @@ html[data-theme="dark"] .pub-filter button[aria-pressed="true"] { background: #f
 /* Cursor light: a wide soft glow plus a small dot that grows over links. */
 .cursor-light, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 9998; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .4s ease; }
 .cursor-light { width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(110,140,255,.18) 0%, rgba(110,140,255,.06) 40%, rgba(255,255,255,0) 70%); mix-blend-mode: multiply; z-index: 0; }
+  background: radial-gradient(circle, rgba(217,119,87,.20) 0%, rgba(217,119,87,.07) 40%, rgba(255,255,255,0) 70%); mix-blend-mode: multiply; z-index: 0; }
 .cursor-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9997; pointer-events: none; }
 .cursor-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
-.cursor-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(40,80,160,.55); box-shadow: 0 0 14px 4px rgba(90,130,255,.35);
+.cursor-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(217,119,87,.85); box-shadow: 0 0 14px 4px rgba(217,119,87,.35);
   transition: transform .45s var(--ease-apple), background .3s ease, opacity .3s ease; }
-.cursor-dot.is-hovering::after { transform: scale(3.4); background: rgba(90,130,255,.14); box-shadow: 0 0 0 1px rgba(90,130,255,.35); }
+.cursor-dot.is-hovering::after { transform: scale(3.4); background: rgba(217,119,87,.14); box-shadow: 0 0 0 1px rgba(217,119,87,.45); }
 .cursor-dot.is-pressed::after { transform: scale(.7); }
 .cursor-active .cursor-light, .cursor-active .cursor-dot { opacity: 1; }
 html[data-theme="dark"] .cursor-light { background: radial-gradient(circle, rgba(140,170,255,.16) 0%, rgba(140,170,255,.05) 40%, rgba(0,0,0,0) 70%); mix-blend-mode: screen; }
