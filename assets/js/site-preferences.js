@@ -15,16 +15,16 @@
       contact: ["邮箱", "谷歌学术", "GitHub", "ORCID", "个人简历"],
       headings: ["关于我", "研究速览", "新闻", "代表性论文", "教育与经历"],
       about: [
-        "你好，我是林子越。自 2026 年 9 月起，我将在<a href=\"https://www.polyu.edu.hk/dsai/\">香港理工大学数据科学与人工智能系（DSAI）</a>攻读博士学位，导师为<a href=\"https://adamdad.github.io/\"><strong>阳行意教授</strong></a>。",
+        "你好，我是林子越，目前是<a href=\"https://www.polyu.edu.hk/dsai/\">香港理工大学数据科学与人工智能系（DSAI）</a> Learning &amp; Generation（LG）实验室的一年级博士生，导师为<a href=\"https://adamdad.github.io/\"><strong>阳行意教授</strong></a>。",
         "我在香港大学数学系获得人工智能硕士学位，并在香港中文大学（深圳）获得理学学士学位。我曾在商汤科技研究院从事多模态低层视觉模型研究。",
         "我的研究涵盖<strong>多模态大语言模型</strong>、<strong>生成式人工智能</strong>和<strong>计算机视觉</strong>，尤其关注构建可靠且数据高效的系统，以理解、生成并与视觉世界交互。"
       ],
       research: [["多模态智能", "构建连接语言与丰富视觉信号的模型。"], ["生成式人工智能", "从人类意图中生成可控且连贯的视觉内容。"], ["高效学习", "以更少的数据与算力学习可靠表征。"], ["视觉理解", "理解复杂场景与物理世界。"]],
-      news: ["<strong>FedVLMBench</strong> 被 AAAI 2027 接收。", "<strong>DRDD</strong>（本人一作）被 CVPR 2026 接收。", "开始在商汤科技研究院参与 Uni-Lens 项目。", "<strong>ARRA</strong> 被 AAAI 2026 接收为 Oral。", "<strong>MLLM-Bench</strong> 被 NAACL 2025 接收。"],
-      publicationDescriptions: ["用一个轻量预测头读取冻结视频世界模型的隐状态，让它在障碍物前停下而不是穿墙而过，并提出 NoPeBench 进行评测。", "为视觉语言模型的隐私保护联邦微调提供标准化评测基准与工具集。", "将扩散过程解耦为随机域对齐与确定性语义映射，实现统一且数据高效的图像翻译。", "通过自回归表征对齐，在不改变架构的前提下提升文本生成图像的全局一致性。", "以成对比较方式评测 21 个主流多模态大语言模型，揭示其多样化能力。"],
+      news: ["<strong>FedVLMBench</strong> 被 AAAI 2027 接收。", "<strong>NoPeWorld</strong>（不穿模的世界模型）及评测基准 NoPeBench 已发布于 arXiv。", "加入香港理工大学 DSAI 的 Learning &amp; Generation（LG）实验室攻读博士，导师为阳行意教授。", "<strong>H3-World</strong>（将语言理解转化为世界控制）已发布于 arXiv。", "<strong>DRDD</strong>（本人一作）被 CVPR 2026 接收。", "开始在商汤科技研究院参与 Uni-Lens 项目。", "<strong>ARRA</strong> 被 AAAI 2026 接收为 Oral。", "<strong>MLLM-Bench</strong> 被 NAACL 2025 接收。"],
+      publicationDescriptions: ["用一个轻量预测头读取冻结视频世界模型的隐状态，让它在障碍物前停下而不是穿墙而过，并提出 NoPeBench 进行评测。", "将键盘动作转为逐帧语言指令，让预训练视频模型只需训练一个小型 LoRA 就能跟随角色与相机控制。", "为视觉语言模型的隐私保护联邦微调提供标准化评测基准与工具集。", "将扩散过程解耦为随机域对齐与确定性语义映射，实现统一且数据高效的图像翻译。", "通过自回归表征对齐，在不改变架构的前提下提升文本生成图像的全局一致性。", "一个可量化的遥感数据集偏差分析与评估框架，从数据采集到采样全面刻画偏差来源。"],
       publicationLinks: ["论文", "项目", "代码"],
       venueLabels: { "Preprint": "预印本", "First Author": "第一作者", "Under Review": "审稿中" },
-      experience: ["数据科学与人工智能博士", "人工智能硕士", "数据科学与大数据技术理学学士", "研究实习生 · 多模态低层视觉"],
+      experience: ["数据科学与人工智能博士 · LG 实验室", "人工智能硕士", "数据科学与大数据技术理学学士", "研究实习生 · 多模态低层视觉"],
       nav: ["关于", "研究", "新闻", "论文", "经历", "简历", "个人"],
       footer: "次访问",
       backTop: "返回顶部 ↑"

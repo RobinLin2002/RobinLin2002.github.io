@@ -312,3 +312,29 @@ html[data-theme="dark"] .venue-badge--first::before { color: #b77a00; }
 html[data-theme="dark"] .publication .authors strong { background: #c84b4b; }
 @media (max-width: 1200px) { .publication--first { margin-right: 0; margin-left: 0; } }
 @media (max-width: 720px) { .publication--first { margin-top: 0; padding: 1rem 1rem 1.1rem 1.2rem !important; } }
+
+/* ---- Chinese typography ------------------------------------------------
+   Latin text keeps DM Sans / Manrope / Georgia; Chinese characters fall
+   through to Noto Sans SC (Source Han Sans) for text and Noto Serif SC
+   (Source Han Serif) for the serif headings, with system fonts as backup. */
+html[lang="zh-CN"] {
+  --zh-sans: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --zh-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+}
+html[lang="zh-CN"] body,
+html[lang="zh-CN"] .greedy-nav a,
+html[lang="zh-CN"] .site-control,
+html[lang="zh-CN"] .masthead__menu-home-item small { font-family: "DM Sans", var(--zh-sans); }
+html[lang="zh-CN"] :is(.hero h1, .hero__aside h2, .research-card h3, .publication__copy h3, .experience-grid h3,
+  .masthead__menu-home-item strong, .personal-card h3, .personal-page .personal-blog-entry h3, .venue-badge) { font-family: "Manrope", var(--zh-sans); }
+html[lang="zh-CN"] :is(.about-section .section-label h2, .personal-categories__heading h2, .personal-hero__intro) { font-family: Georgia, var(--zh-serif); }
+html[lang="zh-CN"] .about-section .section-label h2,
+html[lang="zh-CN"] .personal-categories__heading h2 { font-weight: 700; letter-spacing: .06em; }
+html[lang="zh-CN"] .personal-hero h1 { font-family: var(--zh-serif); font-weight: 900; letter-spacing: .04em; line-height: 1.12; }
+html[lang="zh-CN"] .greedy-nav .visible-links a,
+html[lang="zh-CN"] .greedy-nav .hidden-links a { font-weight: 500; letter-spacing: .08em; }
+html[lang="zh-CN"] :is(.about-copy p, .hero__intro, .timeline__item p, .publication__copy > p:not(.authors), .research-card p, .experience-grid p, .personal-card p) {
+  line-height: 1.9 !important; letter-spacing: .02em; text-align: justify;
+}
+html[lang="zh-CN"] :is(.research-card h3, .experience-grid h3) { letter-spacing: .03em; }
+html[lang="zh-CN"] strong, html[lang="zh-CN"] b { font-weight: 700; }
