@@ -8,7 +8,7 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var EASE = "cubic-bezier(0.32, 0.72, 0, 1)"; // iOS sheet curve
 
-  /* ---------- 1. Cursor light ------------------------------------------ */
+  /* ---------- 1. Cursor light + trail --------------------------------- */
   if (finePointer && !reduce) {
     var glow = document.createElement("div");
     glow.className = "cursor-light";
@@ -16,25 +16,74 @@
     var dot = document.createElement("div");
     dot.className = "cursor-dot";
     dot.setAttribute("aria-hidden", "true");
+    var trail = document.createElement("canvas");
+    trail.className = "cursor-trail";
+    trail.setAttribute("aria-hidden", "true");
+    document.body.appendChild(trail);
     document.body.appendChild(glow);
     document.body.appendChild(dot);
 
+    var ctx = trail.getContext("2d");
+    var dpr = 1;
+    function sizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      trail.width = Math.round(window.innerWidth * dpr);
+      trail.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas);
+
+    var TRAIL_MS = 420;
+    var pts = [];
     var tx = -999, ty = -999, gx = -999, gy = -999, dx = -999, dy = -999, running = false;
-    function frame() {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;   // slow, soft light
-      dx += (tx - dx) * 0.35; dy += (ty - dy) * 0.35;   // quicker dot
+    function isDark() { return document.documentElement.dataset.theme === "dark"; }
+    function drawTrail(now) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      while (pts.length && now - pts[0].t > TRAIL_MS) pts.shift();
+      if (pts.length < 2) return;
+      var dark = isDark();
+      ctx.globalCompositeOperation = dark ? "lighter" : "source-over";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i];
+        var life = 1 - (now - b.t) / TRAIL_MS;           // 1 = fresh, 0 = gone
+        var k = i / pts.length;                            // 0 tail .. 1 head
+        var w = 1 + 7 * life * k;
+        var alpha = Math.max(0, life * k) * (dark ? 0.75 : 0.42);
+        var hue = 225 - 225 * (1 - k) * 0.18;             // blue head, hint of violet in the tail
+        ctx.strokeStyle = "hsla(" + hue + ", 85%, " + (dark ? 72 : 55) + "%, " + alpha + ")";
+        ctx.shadowColor = "hsla(" + hue + ", 90%, 65%, " + alpha + ")";
+        ctx.shadowBlur = 12 * life;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    }
+    function frame(now) {
+      gx += (tx - gx) * 0.18; gy += (ty - gy) * 0.18;
+      dx += (tx - dx) * 0.4; dy += (ty - dy) * 0.4;
       glow.style.transform = "translate3d(" + gx + "px," + gy + "px,0)";
       dot.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
-      if (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.3) { requestAnimationFrame(frame); } else { running = false; }
+      drawTrail(now);
+      if (pts.length > 1 || Math.abs(tx - gx) + Math.abs(ty - gy) > 0.3) { requestAnimationFrame(frame); }
+      else { running = false; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
     }
     document.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
       tx = e.clientX; ty = e.clientY;
       if (gx < -900) { gx = dx = tx; gy = dy = ty; }
+      pts.push({ x: tx, y: ty, t: performance.now() });
+      if (pts.length > 64) pts.shift();
       document.documentElement.classList.add("cursor-active");
       if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: true });
-    document.addEventListener("pointerleave", function () { document.documentElement.classList.remove("cursor-active"); });
+    document.addEventListener("pointerleave", function () { document.documentElement.classList.remove("cursor-active"); pts.length = 0; });
     document.addEventListener("pointerdown", function () { dot.classList.add("is-pressed"); });
     document.addEventListener("pointerup", function () { dot.classList.remove("is-pressed"); });
 
@@ -71,9 +120,11 @@
         var r = v.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
-        v.style.transform = "perspective(900px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 9).toFixed(2) + "deg) translateY(-4px) scale(1.02)";
+        v.style.transform = "perspective(800px) rotateX(" + (-py * 16).toFixed(2) + "deg) rotateY(" + (px * 20).toFixed(2) + "deg) translateY(-12px) scale(1.06)";
+        v.style.setProperty("--shx", (-px * 26).toFixed(1) + "px");
+        v.style.setProperty("--shy", (30 - py * 18).toFixed(1) + "px");
       });
-      v.addEventListener("pointerleave", function () { v.style.transform = ""; });
+      v.addEventListener("pointerleave", function () { v.style.transform = ""; v.style.removeProperty("--shx"); v.style.removeProperty("--shy"); });
     });
   }
 
@@ -127,6 +178,13 @@
     }
     if (img.complete && img.naturalWidth) place(); else img.addEventListener("load", place, { once: true });
 
+    var fig = box.querySelector(".lightbox__figure");
+    if (finePointer && !reduce) {
+      box.addEventListener("pointermove", function (e) {
+        var px = e.clientX / window.innerWidth - 0.5, py = e.clientY / window.innerHeight - 0.5;
+        fig.style.transform = "perspective(1400px) rotateX(" + (-py * 12).toFixed(2) + "deg) rotateY(" + (px * 16).toFixed(2) + "deg)";
+      });
+    }
     box.addEventListener("click", function (e) { if (!e.target.closest("img")) closeLightbox(); });
     box.querySelector(".lightbox__close").focus({ preventScroll: true });
   }
