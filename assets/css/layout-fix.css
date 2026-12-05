@@ -439,3 +439,75 @@ html[lang="zh-CN"] :is(.greedy-nav a, .site-control, .masthead__menu-home-item s
 html[lang="zh-CN"] .hero h1 { font-family: var(--zh-serif) !important; font-weight: 900; letter-spacing: .08em; }
 html[lang="zh-CN"] .masthead__menu-home-item strong { font-family: var(--zh-serif) !important; font-weight: 700; letter-spacing: .12em; }
 @media print { .reveal { opacity: 1 !important; transform: none !important; } .cursor-light, .cursor-dot, .cursor-trail { display: none !important; } }
+
+/* ---- Compact layout (2026-12) -------------------------------------------
+   Tighter vertical rhythm, one 1040px column, serif titles and small mono
+   labels, in the spirit of adamdad.github.io. */
+body { font-size: 16px !important; }
+#main, .masthead__inner-wrap { max-width: 1040px !important; }
+.page__content > .content-section.about-section { padding: 1.7rem 0 1.9rem !important; border-top: 0 !important; }
+.about-section .section-body { padding-top: 1rem !important; }
+.about-section .section-body.about-copy { padding-top: .9rem !important; }
+.content-section .section-label h2 { font-size: 1.5rem !important; padding-bottom: .55rem !important; font-weight: 600 !important; }
+
+/* Hero */
+.hero { padding: 3.2rem 0 1.6rem !important; gap: clamp(1.8rem, 3vw, 2.8rem) !important; grid-template-columns: 220px minmax(380px, 1fr) 230px !important; }
+.hero h1 { margin-bottom: 1.1rem !important; font-size: clamp(3rem, 4.4vw, 4.1rem) !important; }
+.hero__affiliation { font-size: 1.12rem !important; line-height: 1.45 !important; margin-bottom: .7rem !important; }
+.hero__highlight { margin: 0 0 .8rem !important; }
+.hero__intro { font-size: .98rem !important; line-height: 1.7 !important; }
+.hero__aside h2 { font-size: 1.1rem !important; margin-bottom: .45rem !important; }
+.hero__aside li { font-size: .98rem !important; line-height: 1.5 !important; margin: 0 !important; }
+.hero__aside ul { margin: 0 0 1rem !important; }
+.hero__links a { font-size: .95rem !important; }
+
+/* About */
+.about-copy p { font-size: 1rem !important; line-height: 1.72 !important; margin: 0 0 .75rem !important; }
+
+/* Research: four compact cards in a row */
+.research-grid { grid-template-columns: repeat(4, 1fr) !important; gap: .8rem !important; }
+.research-card { min-height: 0 !important; padding: 1rem 1.05rem 1.15rem !important; border-radius: .85rem !important; }
+.research-card::after { width: 84px !important; height: 84px !important; right: -26px !important; bottom: -32px !important; }
+.research-card > span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .68rem !important; }
+.research-card h3 { margin: .9rem 0 .35rem !important; font-size: 1.02rem !important; }
+.research-card p { font-size: .86rem !important; line-height: 1.55 !important; }
+@media (max-width: 1000px) { .research-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 560px) { .research-grid { grid-template-columns: 1fr !important; } }
+
+/* News */
+.timeline__item { grid-template-columns: 92px 1fr !important; gap: 1.1rem !important; padding: .62rem 0 !important; align-items: baseline; }
+.timeline__item:first-child { padding-top: .2rem !important; }
+.timeline time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem !important; letter-spacing: .02em !important; }
+.timeline p { font-size: .98rem !important; line-height: 1.6 !important; }
+
+/* Publications: compact cards */
+.publication, .publication--first {
+  grid-template-columns: 196px 1fr !important; gap: 1.3rem !important; align-items: start;
+  margin: 0 0 .75rem !important; padding: 1rem 1.1rem !important;
+  border: 1px solid #e3e6ea; border-radius: .9rem; background: rgba(255,255,255,.7);
+}
+.publication:last-child { padding-bottom: 1rem !important; }
+.publication--first { padding-left: 1.3rem !important; }
+.publication--first::before { top: .9rem; bottom: .9rem; }
+.publication__visual { border-radius: .6rem !important; }
+.publication__venues { margin: 0 0 .4rem !important; }
+.venue-badge { padding: .26rem .55rem !important; font-size: .68rem !important; }
+.publication__copy h3 { margin: 0 0 .35rem !important; font-family: Georgia, "Times New Roman", serif !important; font-weight: 600 !important; font-size: 1.12rem !important; line-height: 1.35 !important; letter-spacing: 0 !important; }
+.publication__copy .authors { font-size: .86rem !important; margin: 0 0 .35rem !important; }
+.publication__copy p { font-size: .9rem !important; line-height: 1.55 !important; margin: 0 0 .5rem !important; }
+.publication__links a { padding: .22rem .5rem !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .7rem !important; letter-spacing: .03em; text-transform: uppercase; }
+html[data-theme="dark"] .publication { border-color: #2c323b; background: #181c21; }
+@media (max-width: 720px) {
+  .publication, .publication--first { grid-template-columns: 1fr !important; gap: .8rem !important; }
+  .publication__visual { max-width: 100% !important; }
+}
+
+/* Experience */
+.experience-grid { gap: .7rem !important; }
+.experience-grid article { padding: .95rem 1.1rem !important; }
+.experience-grid time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .72rem !important; }
+.experience-grid h3 { margin: .45rem 0 .2rem !important; font-size: 1rem !important; }
+.experience-grid p { font-size: .9rem !important; margin: 0 !important; }
+
+/* Footer */
+.site-footer { padding: 1.4rem 0 2rem !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem !important; }
