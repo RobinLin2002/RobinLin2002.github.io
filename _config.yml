@@ -11,6 +11,11 @@ description              : "Research in multimodal learning, generative AI, and 
 repository               : "RobinLin2002/robinlin2002.github.io"
 google_scholar_stats_use_cdn : true
 
+# Visitor map at the bottom of the homepage (ClustrMaps: map with red dots + visit counts).
+# Register the site at https://clustrmaps.com, then paste the value after "d=" in the
+# embed code they give you. Leave empty to hide the map.
+clustrmaps_id            :
+
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
 

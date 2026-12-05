@@ -277,3 +277,11 @@ html[data-theme="dark"] .personal-page .personal-blog-entry__meta { color: #f08a
 html[data-theme="dark"] .publication__copy .authors { color: #c3cad4 !important; }
 html[data-theme="dark"] .greedy-nav a:hover { color: #fff !important; }
 html[data-theme="dark"] .personal-hero h1 { border-color: #303640; }
+
+/* Visitor map (ClustrMaps) above the footer. */
+.visitor-map { display: flex; justify-content: center; padding: 2.5rem 0 3rem; border-top: 1px solid #e7e9ed; }
+.visitor-map__frame { width: min(320px, 100%); padding: .6rem; border: 1px solid #e7e9ed; border-radius: .9rem; background: #fff; line-height: 0; }
+.visitor-map__frame img,
+.visitor-map__frame a { display: block; max-width: 100%; }
+html[data-theme="dark"] .visitor-map { border-color: #303640; }
+html[data-theme="dark"] .visitor-map__frame { border-color: #343b46; }

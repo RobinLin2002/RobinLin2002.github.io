@@ -65,4 +65,6 @@ redirect_from:
 <article><time>2025.12 — 2026.06</time><h3>SenseTime Research</h3><p>Research intern · Multimodal low-level vision</p></article>
 </div></section>
 
+{% if site.clustrmaps_id %}<section class="visitor-map" aria-label="Visitor map"><div class="visitor-map__frame"><script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d={{ site.clustrmaps_id }}&amp;cl=ffffff&amp;w=a"></script></div></section>{% endif %}
+
 <footer class="site-footer"><p>© 2026 Ziyue Lin · <span id="visitor-count">—</span> visits</p><a href="#home" target="_self">Back to top ↑</a></footer>
