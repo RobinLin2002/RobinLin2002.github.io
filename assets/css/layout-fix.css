@@ -140,10 +140,15 @@ html[data-theme="dark"] .hero__portrait { filter: saturate(.9) brightness(.9); }
 
 @media (max-width: 560px) { .site-control { min-width: 2rem; height: 2rem; padding: 0 .42rem; } }
 
-/* Do not retain a mouse-click focus ring on the Personal-page jump link. */
-.greedy-nav .visible-links a:focus { outline: none !important; box-shadow: none !important; }
-.greedy-nav .visible-links a:focus:not(:focus-visible) { border-color: transparent !important; background: transparent !important; }
-.greedy-nav .visible-links a:focus-visible { outline: 2px solid #2850a0 !important; outline-offset: 3px; border-radius: 3px; }
+/* Focus: nothing is left behind after a mouse click or tap; keyboard users
+   still get one consistent ring. (The theme draws a ring on every a:focus.) */
+a:focus,
+button:focus { outline: none !important; box-shadow: none !important; }
+a:focus-visible,
+button:focus-visible { outline: 2px solid #2850a0 !important; outline-offset: 3px; border-radius: 3px; }
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible { outline-color: #9db8ff !important; }
+a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Personal page: the same academic restraint with a warmer editorial tone. */
 .personal-page { padding: 5.25rem 0 1rem; }
@@ -204,3 +209,71 @@ html[data-theme="dark"] .personal-page .personal-blog-entry { background: rgba(1
 html[data-theme="dark"] .personal-page .personal-blog-entry h3 { color: #f1f3f5; }
 @media (max-width: 760px) { .personal-page .personal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .personal-page { padding-top: 2.5rem; } .personal-page .personal-grid { grid-template-columns: 1fr; } }
+
+/* ---- 2026-12 polish ---------------------------------------------------- */
+
+/* Header and page share one column, so the name lines up with the content. */
+.masthead__inner-wrap { max-width: 1120px !important; }
+
+/* Hero sidebar: interests and profile links read at one size. */
+.hero__aside li { font-size: 1.07rem !important; line-height: 1.45 !important; }
+.hero__links { gap: .5rem !important; }
+.hero__links span { flex-basis: 26px !important; width: 26px !important; height: 26px !important; font-size: .62rem !important; }
+
+/* Between phone and desktop the sidebar is two columns: interests | links. */
+@media (min-width: 471px) and (max-width: 1040px) {
+  .hero__aside { grid-template-rows: auto 1fr; column-gap: 2rem !important; row-gap: 0 !important; }
+  .hero__aside h2 { grid-column: 1; grid-row: 1; }
+  .hero__aside ul { grid-column: 1; grid-row: 2; }
+  .hero__aside .hero__links { grid-column: 2; grid-row: 1 / span 2; padding-top: .35rem; }
+}
+
+/* Every section now uses the About-style heading; give them one rhythm. */
+.page__content > .content-section.about-section { padding: 2.4rem 0 3.6rem !important; }
+.about-section .section-body { padding-top: 1.6rem !important; }
+.about-section .section-body.about-copy { padding-top: 1.3rem !important; }
+.publication:last-child { padding-bottom: 0 !important; }
+.timeline__item:last-child { border-bottom: 0 !important; }
+.site-control { font-size: .78rem; line-height: 1; }
+#theme-toggle { font-size: 1rem; }
+
+/* Overflow menu button and dropdown, matched to the other header controls. */
+.greedy-nav > button { top: 50%; width: 2.2rem; height: 2.2rem; padding: 0; border: 1px solid #d5dbe5; border-radius: .55rem; background: transparent; transform: translateY(-50%); transition: background .2s ease, border-color .2s ease; }
+.greedy-nav > button:hover { border-color: #8d99ac; background: #f0f3f8; }
+.greedy-nav > button .navicon,
+.greedy-nav > button .navicon:before,
+.greedy-nav > button .navicon:after { width: 16px; height: 2px; border-radius: 2px; background: #4d5561; }
+.greedy-nav > button .navicon:before { top: -5px; }
+.greedy-nav > button .navicon:after { bottom: -5px; }
+.greedy-nav .hidden-links { min-width: 11rem; margin-top: 12px; padding: .35rem; border: 1px solid #dfe2e6; border-radius: .7rem; background: #fff; box-shadow: 0 14px 34px rgba(30,40,55,.14); }
+.greedy-nav .hidden-links:before,
+.greedy-nav .hidden-links:after { display: none; }
+.greedy-nav .hidden-links li { border-bottom: 0; }
+.greedy-nav .hidden-links a { padding: .6rem .8rem; border-radius: .45rem; color: #4d5561; font-size: .92rem; }
+.greedy-nav .hidden-links a:hover { background: #f0f3f8; color: #171a1f; }
+html[data-theme="dark"] .greedy-nav > button { border-color: #3d4654; background: #1b2027; }
+html[data-theme="dark"] .greedy-nav > button:hover { border-color: #718096; background: #28303a; }
+html[data-theme="dark"] .greedy-nav > button .navicon,
+html[data-theme="dark"] .greedy-nav > button .navicon:before,
+html[data-theme="dark"] .greedy-nav > button .navicon:after { background: #dce2ea; }
+html[data-theme="dark"] .greedy-nav .hidden-links { border-color: #343b46; background: #1b1f24; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+html[data-theme="dark"] .greedy-nav .hidden-links a { color: #dce2ea !important; }
+html[data-theme="dark"] .greedy-nav .hidden-links a:hover { background: #28303a; color: #fff !important; }
+@media (max-width: 560px) { .greedy-nav > button { width: 2rem; height: 2rem; } }
+
+/* Dark mode: accents that were still using the light-theme inks. */
+html[data-theme="dark"] { --accent: #8fb0ff; --accent-soft: #1f2a44; --line: #303640; }
+html[data-theme="dark"] .hero__affiliation,
+html[data-theme="dark"] .hero__highlight,
+html[data-theme="dark"] .hero__links a,
+html[data-theme="dark"] .personal-hero__switch { color: #9db8ff !important; }
+html[data-theme="dark"] .hero__links span { border-color: #44557a; color: #9db8ff; }
+html[data-theme="dark"] .about-section .about-copy a { color: #f08a8a; }
+html[data-theme="dark"] .about-section .section-label h2::after,
+html[data-theme="dark"] .personal-page .personal-blog-entry { border-color: #d46a6a; }
+html[data-theme="dark"] .about-section .section-label h2::after { background: #d46a6a; }
+html[data-theme="dark"] .personal-hero__eyebrow,
+html[data-theme="dark"] .personal-page .personal-blog-entry__meta { color: #f08a8a; }
+html[data-theme="dark"] .publication__copy .authors { color: #c3cad4 !important; }
+html[data-theme="dark"] .greedy-nav a:hover { color: #fff !important; }
+html[data-theme="dark"] .personal-hero h1 { border-color: #303640; }

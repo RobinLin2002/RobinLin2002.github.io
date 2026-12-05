@@ -9,15 +9,13 @@ author_profile: false
   <header class="personal-hero">
     <p class="personal-hero__eyebrow" data-i18n="personal-kicker">Away from the desk</p>
     <h1 data-i18n="personal-title">Curiosities<br>&amp; Affections</h1>
-    <p class="personal-hero__intro" data-i18n="personal-intro">I love fiction, Chinese poetry, history, competitive sports, video games, board games, films, travel, pop music, and everything that brings beauty and love into the world.</p>
-    <a class="personal-hero__switch" href="/" data-i18n="personal-switch">← Academic homepage</a>
   </header>
 
   <section class="content-section about-section personal-intro-section" aria-label="Personal introduction">
     <div class="section-label"><h2 data-i18n="personal-heading">Personal</h2></div>
     <div class="section-body about-copy">
       <p data-i18n="personal-intro-copy">I love fiction, Chinese poetry, history, competitive sports, video games, board games, films, travel, pop music, and everything that brings beauty and love into the world.</p>
-      <p><a class="personal-hero__switch" href="/" data-i18n="personal-switch">← Academic homepage</a></p>
+      <p><a class="personal-hero__switch" href="/" target="_self" data-i18n="personal-switch">← Academic homepage</a></p>
     </div>
   </section>
 

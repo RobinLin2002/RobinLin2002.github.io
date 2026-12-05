@@ -22,7 +22,7 @@ redirect_from:
     <h2>Research Interests</h2>
     <ul><li>Multimodal LLMs</li><li>Generative AI</li><li>Diffusion Models</li><li>Computer Vision</li><li>Efficient Learning</li></ul>
     <nav class="hero__links" aria-label="Academic and social profiles">
-      <a href="mailto:ziyue_lin@connect.hku.hk"><span>✉</span>Email</a>
+      <a href="mailto:ziyue_lin@connect.hku.hk" target="_self"><span>✉</span>Email</a>
       <a href="https://scholar.google.com/citations?user=SfW5o5IAAAAJ&amp;hl=en"><span>G</span>Google Scholar</a>
       <a href="https://github.com/RobinLin2002"><span>GH</span>GitHub</a>
       <a href="https://orcid.org/0009-0001-4237-2764"><span>iD</span>ORCID</a>
@@ -44,25 +44,25 @@ redirect_from:
 <article class="research-card research-card--orange"><span>04</span><h3>Visual Understanding</h3><p>Reasoning about complex scenes and the physical world.</p></article>
 </div></section>
 
-<section class="content-section" id="news"><div class="section-label"><span>03</span><h2>News</h2></div><div class="section-body timeline">
+<section class="content-section about-section" id="news"><div class="section-label"><h2>News</h2></div><div class="section-body timeline">
 <div class="timeline__item"><time>Jun 2026</time><p><strong>DRDD</strong>, my first-author paper, was accepted to CVPR 2026.</p></div>
 <div class="timeline__item"><time>Dec 2025</time><p>Started working on Uni-Lens at SenseTime Research.</p></div>
 <div class="timeline__item"><time>Nov 2025</time><p><strong>ARRA</strong> was accepted to AAAI 2026 as an oral presentation.</p></div>
 <div class="timeline__item"><time>Oct 2024</time><p><strong>MLLM-Bench</strong> was accepted to NAACL 2025.</p></div>
 </div></section>
 
-<section class="content-section" id="publications"><div class="section-label"><span>04</span><h2>Selected Publications</h2></div><div class="section-body publications">
+<section class="content-section about-section" id="publications"><div class="section-label"><h2>Selected Publications</h2></div><div class="section-body publications">
 <article class="publication"><div class="publication__visual"><span class="publication__venue">CVPR 2026</span><img src="/images/second_page.png" alt="DRDD project preview"></div><div class="publication__copy"><h3>Decoupled Residual Denoising Diffusion Models for Unified and Data-Efficient Image-to-Image Translation</h3><p class="authors"><strong>Ziyue Lin</strong>, Jiahe Hou, Hongyu Xia, Xinrui Xie, Feifei Wang, Yuyin Zhou, Wei Wang, Jiawei Liu, Liangqiong Qu</p><p>Decouples diffusion into stochastic domain alignment and deterministic semantic mapping for unified, data-efficient image translation.</p><div class="publication__links"><a href="https://arxiv.org/abs/2606.01048">Paper</a><a href="https://github.com/HKU-HealthAI/DRDD">Project</a></div></div></article>
 <article class="publication"><div class="publication__visual"><span class="publication__venue">Preprint</span><img src="/images/FedVLMBench.png" alt="FedVLMBench project preview"></div><div class="publication__copy"><h3>FedVLMBench: Benchmarking Federated Fine-Tuning of Vision-Language Models</h3><p class="authors">Weiying Zheng, <strong>Ziyue Lin</strong>, Pengxin Guo, Yuyin Zhou, Feifei Wang, Liangqiong Qu</p><p>A standardized benchmark and toolkit for privacy-preserving federated fine-tuning of vision-language models.</p><div class="publication__links"><a href="https://arxiv.org/abs/2506.09638">Paper</a><a href="https://github.com/Arise-zwy/FedVLMBench">Project</a></div></div></article>
 <article class="publication"><div class="publication__visual"><span class="publication__venue">AAAI 2026 · Oral</span><img src="/images/ARRA.png" alt="ARRA project preview"></div><div class="publication__copy"><h3>Unleashing the Potential of Large Language Models for Text-to-Image Generation through Autoregressive Representation Alignment</h3><p class="authors">Xing Xie, Jiawei Liu, <strong>Ziyue Lin</strong>, Huijie Fan, Zhi Han, Yandong Tang, Liangqiong Qu</p><p>Aligns autoregressive representations to improve globally coherent text-to-image generation without architectural changes.</p><div class="publication__links"><a href="https://arxiv.org/abs/2503.07334">Paper</a><a href="https://github.com/HKU-HealthAI/ARRA">Project</a></div></div></article>
 <article class="publication"><div class="publication__visual"><span class="publication__venue">NAACL 2025</span><img src="/images/MLLM-Bench.png" alt="MLLM-Bench project preview"></div><div class="publication__copy"><h3>MLLM-Bench: Evaluating Multi-modal LLMs using GPT-4V</h3><p class="authors">Wentao Ge, Shunian Chen, Guiming Hardy Chen, et al., <strong>Ziyue Lin</strong>, et al.</p><p>A pairwise-comparison benchmark revealing the diverse capabilities of 21 widely used multimodal large language models.</p><div class="publication__links"><a href="https://aclanthology.org/2025.naacl-long.256/">Paper</a><a href="https://github.com/FreedomIntelligence/MLLM-Bench">Project</a></div></div></article>
 </div></section>
 
-<section class="content-section" id="experience"><div class="section-label"><span>05</span><h2>Experience</h2></div><div class="section-body experience-grid">
+<section class="content-section about-section" id="experience"><div class="section-label"><h2>Experience</h2></div><div class="section-body experience-grid">
 <article><time>2026.09 —</time><h3>The Hong Kong Polytechnic University</h3><p>Ph.D. in Data Science and Artificial Intelligence</p></article>
 <article><time>2024.09 — 2025.12</time><h3>The University of Hong Kong</h3><p>M.Sc. in Artificial Intelligence</p></article>
 <article><time>2020.09 — 2024.06</time><h3>CUHK-Shenzhen</h3><p>B.Sc. in Data Science and Big Data Technology</p></article>
 <article><time>2025.12 — 2026.06</time><h3>SenseTime Research</h3><p>Research intern · Multimodal low-level vision</p></article>
 </div></section>
 
-<footer class="site-footer"><p>© 2026 Ziyue Lin · <span id="visitor-count">—</span> visits</p><a href="#home">Back to top ↑</a></footer>
+<footer class="site-footer"><p>© 2026 Ziyue Lin · <span id="visitor-count">—</span> visits</p><a href="#home" target="_self">Back to top ↑</a></footer>

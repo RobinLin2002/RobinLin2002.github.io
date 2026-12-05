@@ -24,11 +24,33 @@
       publicationDescriptions: ["将扩散过程解耦为随机域对齐与确定性语义映射，实现统一且数据高效的图像翻译。", "为视觉语言模型的隐私保护联邦微调提供标准化评测基准与工具集。", "通过自回归表征对齐，在不改变架构的前提下提升文本生成图像的全局一致性。", "以成对比较方式评测 21 个主流多模态大语言模型，揭示其多样化能力。"],
       publicationLinks: ["论文", "项目"],
       experience: ["数据科学与人工智能博士", "人工智能硕士", "数据科学与大数据技术理学学士", "研究实习生 · 多模态低层视觉"],
-      nav: ["关于", "新闻", "研究", "论文", "经历", "简历", "个人"],
+      nav: ["关于", "研究", "新闻", "论文", "经历", "简历", "个人"],
       footer: "次访问",
       backTop: "返回顶部 ↑"
     }
   };
+
+  // The theme's menu script moves one link per resize event, so after a sudden
+  // width change (maximise, rotate) links stayed stuck in the overflow menu.
+  // Re-run it until the layout stops changing.
+  function settleNav() {
+    var hidden = document.querySelector("#site-nav .hidden-links");
+    if (!hidden) return;
+    for (var i = 0; i < 12; i++) {
+      var before = hidden.children.length;
+      var event = new Event("resize");
+      event.fromSettle = true;
+      window.dispatchEvent(event);
+      if (hidden.children.length === before) break;
+    }
+  }
+  var settleTimer;
+  window.addEventListener("resize", function (event) {
+    if (event.fromSettle) return;
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(settleNav, 120);
+  });
+  window.addEventListener("load", settleNav);
 
   function setText(selector, text) {
     var node = document.querySelector(selector);
@@ -63,7 +85,7 @@
       var badge = node.querySelector("span"); if (badge && t.contact[i]) node.innerHTML = badge.outerHTML + t.contact[i];
     });
     setMany(".content-section .section-label h2", t.headings);
-    setMany(".about-copy p", t.about, true);
+    setMany("#about .about-copy p", t.about, true);
     document.querySelectorAll(".research-card").forEach(function (node, i) {
       if (!t.research[i]) return;
       var title = node.querySelector("h3"); if (title) title.textContent = t.research[i][0];
@@ -76,7 +98,8 @@
       node.querySelectorAll(".publication__links a").forEach(function (link, j) { if (t.publicationLinks[j]) link.textContent = t.publicationLinks[j]; });
     });
     setMany(".experience-grid article p", t.experience);
-    document.querySelectorAll(".visible-links > .masthead__menu-item:not(.masthead__menu-home-item) > a").forEach(function (node, i) { if (t.nav[i]) node.textContent = t.nav[i]; });
+    document.querySelectorAll("#site-nav .masthead__menu-item:not(.masthead__menu-home-item) > a").forEach(function (node, i) { if (t.nav[i]) node.textContent = t.nav[i]; });
+    settleNav();
     setText(".site-footer > a", t.backTop);
 
     var personal = {
@@ -163,6 +186,28 @@
   var savedTheme = localStorage.getItem("ziyue-theme") || "light";
   setTheme(savedTheme);
   if (savedLanguage === "zh") setLanguage("zh");
+
+  // Overflow menu: close it after a choice, an outside click, or Escape.
+  var menuButton = document.querySelector("#site-nav > button");
+  var menuList = document.querySelector("#site-nav .hidden-links");
+  function closeMenu() {
+    if (!menuButton || !menuList) return;
+    menuList.classList.add("hidden");
+    menuButton.classList.remove("close");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+  if (menuButton && menuList) {
+    menuButton.addEventListener("click", function () {
+      window.setTimeout(function () { menuButton.setAttribute("aria-expanded", String(!menuList.classList.contains("hidden"))); }, 0);
+    });
+    document.addEventListener("click", function (event) {
+      if (menuList.classList.contains("hidden")) return;
+      if (menuButton.contains(event.target)) return;
+      if (menuList.contains(event.target) && !event.target.closest("a")) return;
+      closeMenu();
+    });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeMenu(); });
+  }
 
   if (languageButton) languageButton.addEventListener("click", function () { setLanguage(root.dataset.language === "zh" ? "en" : "zh"); });
   if (themeButton) themeButton.addEventListener("click", function () { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); });

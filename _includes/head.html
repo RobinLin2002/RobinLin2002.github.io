@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
 <meta http-equiv="cleartype" content="on">
-<head>
-  <base target="_blank">
-</head>
+<base target="_blank">
+<script>
+  try { if (localStorage.getItem("ziyue-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
