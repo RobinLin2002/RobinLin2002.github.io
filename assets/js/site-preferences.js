@@ -86,6 +86,8 @@
     setText(".hero__affiliation", t.affiliation);
     setText(".hero__highlight", t.highlight);
     setText(".hero__intro", t.intro);
+    setText(".hero__motto-text", "人生就像钟摆，在无聊和痛苦之间来回摇摆。");
+    setText(".hero__motto cite", "—— 叔本华");
     setText(".hero__aside h2", t.interests);
     setMany(".hero__aside li", t.interestItems);
     document.querySelectorAll(".hero__links a").forEach(function (node, i) {

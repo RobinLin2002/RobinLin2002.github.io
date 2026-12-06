@@ -511,3 +511,21 @@ html[data-theme="dark"] .publication { border-color: #2c323b; background: #181c2
 
 /* Footer */
 .site-footer { padding: 1.4rem 0 2rem !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem !important; }
+
+/* Motto under the hero intro, with a small swinging pendulum. */
+.hero__motto { display: flex; align-items: flex-start; gap: .9rem; margin: 1.3rem 0 0; padding: .85rem 1.1rem .9rem .9rem; border: 0; border-left: 2px solid #d97757; border-radius: 0 .7rem .7rem 0; background: linear-gradient(90deg, rgba(217,119,87,.08), rgba(217,119,87,0) 85%); font-style: normal; }
+.hero__motto p { margin: 0 0 .3rem !important; color: #2b2f36; font: italic 400 1.08rem/1.55 Georgia, "Times New Roman", serif; }
+.hero__motto cite { color: #8a7a72; font: 500 .74rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-style: normal; letter-spacing: .04em; }
+.motto-pendulum { position: relative; flex: 0 0 22px; width: 22px; height: 38px; margin-top: .1rem; }
+.motto-pendulum::before { content: ""; position: absolute; top: 0; left: 4px; right: 4px; height: 2px; border-radius: 2px; background: #c9b8ae; }
+.motto-pendulum i { position: absolute; top: 1px; left: 50%; width: 1.5px; height: 28px; margin-left: -.75px; background: #b9a497; transform-origin: 50% 0; animation: motto-swing 2.6s cubic-bezier(.45,0,.55,1) infinite alternate; }
+.motto-pendulum i::after { content: ""; position: absolute; bottom: -7px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #d97757; box-shadow: 0 2px 6px rgba(217,119,87,.45); }
+@keyframes motto-swing { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+html[data-theme="dark"] .hero__motto { border-left-color: #8fb0ff; background: linear-gradient(90deg, rgba(143,176,255,.09), rgba(143,176,255,0) 85%); }
+html[data-theme="dark"] .hero__motto p { color: #e6e9ee; }
+html[data-theme="dark"] .hero__motto cite { color: #9aa4b2; }
+html[data-theme="dark"] .motto-pendulum::before { background: #4a5260; }
+html[data-theme="dark"] .motto-pendulum i { background: #6b7585; }
+html[data-theme="dark"] .motto-pendulum i::after { background: #8fb0ff; box-shadow: 0 2px 8px rgba(143,176,255,.5); }
+html[lang="zh-CN"] .hero__motto p { font: 500 1.08rem/1.7 var(--zh-serif) !important; font-style: normal !important; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .motto-pendulum i { animation: none; transform: rotate(12deg); } }

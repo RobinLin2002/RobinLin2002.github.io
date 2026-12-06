@@ -17,6 +17,7 @@ redirect_from:
     <p class="hero__affiliation">Department of Data Science and Artificial Intelligence<br>The Hong Kong Polytechnic University</p>
     <p class="hero__highlight">Year 1 PhD Student at PolyU DSAI</p>
     <p class="hero__intro">I work on reliable and data-efficient multimodal systems for visual understanding, generation, and interaction with the physical world.</p>
+    <blockquote class="hero__motto"><span class="motto-pendulum" aria-hidden="true"><i></i></span><div><p class="hero__motto-text">Life swings like a pendulum, back and forth, between boredom and pain.</p><cite>— Arthur Schopenhauer</cite></div></blockquote>
   </div>
   <aside class="hero__aside">
     <h2>Research Interests</h2>
