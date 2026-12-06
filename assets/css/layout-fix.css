@@ -529,3 +529,41 @@ html[data-theme="dark"] .motto-pendulum i { background: #6b7585; }
 html[data-theme="dark"] .motto-pendulum i::after { background: #8fb0ff; box-shadow: 0 2px 8px rgba(143,176,255,.5); }
 html[lang="zh-CN"] .hero__motto p { font: 500 1.08rem/1.7 var(--zh-serif) !important; font-style: normal !important; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .motto-pendulum i { animation: none; transform: rotate(12deg); } }
+
+/* ---- One accent in light mode: brick red (Anthropic clay family) ---------
+   #C15F3C for links and text accents (readable on the paper background),
+   #D97757 for decoration, a pale clay for tinted backgrounds. Dark mode keeps
+   its blue accent. */
+:root { --brick: #c15f3c; --brick-deep: #9b4628; --clay: #d97757; --brick-soft: #f8ebe4; }
+html:not([data-theme="dark"]) { --accent: var(--brick); --accent-soft: var(--brick-soft); }
+html:not([data-theme="dark"]) a { color: var(--brick); }
+html:not([data-theme="dark"]) a:hover { color: var(--brick-deep); }
+html:not([data-theme="dark"]) .greedy-nav a { color: #69717d; }
+html:not([data-theme="dark"]) .greedy-nav a:hover,
+html:not([data-theme="dark"]) .greedy-nav .hidden-links a:hover { color: var(--brick); }
+html:not([data-theme="dark"]) .greedy-nav .visible-links a:before { background: var(--clay); }
+html:not([data-theme="dark"]) .masthead__menu-home-item a { color: #171a1f; }
+html:not([data-theme="dark"]) :is(.hero__affiliation, .hero__highlight) { color: var(--brick) !important; }
+html:not([data-theme="dark"]) .hero__links a { color: var(--brick) !important; }
+html:not([data-theme="dark"]) .hero__links a:hover { color: var(--brick-deep) !important; }
+html:not([data-theme="dark"]) .hero__links span { border-color: #ecc9bb !important; color: var(--brick) !important; }
+html:not([data-theme="dark"]) .about-section .about-copy a { color: var(--brick); text-decoration-color: rgba(193,95,60,.45); }
+html:not([data-theme="dark"]) .about-section .about-copy a:hover { color: var(--brick-deep); text-decoration-color: currentColor; }
+html:not([data-theme="dark"]) .about-section .section-label h2::after { background: var(--clay) !important; }
+html:not([data-theme="dark"]) :is(.timeline time, .experience-grid time, .eyebrow) { color: var(--brick) !important; }
+html:not([data-theme="dark"]) .publication__links a { background: var(--brick-soft) !important; color: var(--brick) !important; }
+html:not([data-theme="dark"]) .publication__links a:hover { background: var(--brick) !important; color: #fff !important; }
+html:not([data-theme="dark"]) .venue-badge--accepted { background: var(--brick); box-shadow: 0 2px 8px rgba(193,95,60,.3); }
+html:not([data-theme="dark"]) .publication--first::before { background: var(--brick); }
+html:not([data-theme="dark"]) .publication--first { border-color: #efd5c9; background: linear-gradient(100deg, #fcf0ea 0%, #fffaf6 60%, #fffdf9 100%); }
+html:not([data-theme="dark"]) .publication .authors strong { background: var(--brick); }
+html:not([data-theme="dark"]) .lightbox__venue { color: var(--brick); }
+html:not([data-theme="dark"]) :is(.personal-hero__eyebrow, .personal-card__number, .personal-page .personal-blog-entry__meta, .personal-hero__switch) { color: var(--brick) !important; }
+html:not([data-theme="dark"]) .personal-page .personal-blog-entry { border-left-color: var(--brick); background: rgba(193,95,60,.05); }
+html:not([data-theme="dark"]) :is(a, button):focus-visible { outline-color: var(--brick) !important; }
+html:not([data-theme="dark"]) .spotlight { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(217,119,87,.10), transparent 60%); }
+html:not([data-theme="dark"]) .publication__visual .spotlight { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.38), transparent 60%); }
+html:not([data-theme="dark"]) :is(.site-control, .greedy-nav > button):hover { border-color: #d9a891; background: var(--brick-soft); }
+html:not([data-theme="dark"]) .site-control[aria-pressed="true"], html:not([data-theme="dark"]) #language-toggle:hover { color: var(--brick); }
+html:not([data-theme="dark"]) .research-card { --glimpse: var(--clay); }
+html:not([data-theme="dark"]) .research-card > span { color: var(--brick) !important; }
